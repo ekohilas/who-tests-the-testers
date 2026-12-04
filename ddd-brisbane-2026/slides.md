@@ -3014,14 +3014,16 @@ And, if you're still wondering who tests the testers, I'll be around for questio
 
 ---
 layout: image
-image: /images/hearts.svg
+image: /images/sponsors.png
 backgroundSize: contain
 ---
 
 <!--
-Thank you to my friends, and family for supporting me, the open source contributors, and finally to you, for listening!
+Thanks to all the sponsors of DDD for bringing us all together,
+my friends and family for supporting me,
+the open source contributors,
+and finally to you, for listening!
 
-> - TODO: Update this slide to instead have the sponsors slide, using the wording from the Melbourne version
 > - TODO: Add feedback slide, referencing how previous versions have done so
 -->
 
