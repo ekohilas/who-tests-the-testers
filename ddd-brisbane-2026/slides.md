@@ -606,8 +606,6 @@ It's similar enough as an example to what I was working with,
 
 And, it works when it's merged in!
 
-> - TODO: Split the big paragraphs that don't fit into another click where the code is the same so that they're viewable in the notes window
-
 > 08:35 (03:50) {5}
 -->
 
