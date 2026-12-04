@@ -1622,9 +1622,7 @@ section: 13
 # 5. Pipeline Generation Tooling
 
 <!--
-The last method I'll cover, is using tools to dynamically generate pipelines using programming languages, like python.
-
-> TODO: Is generation still relevant?
+The last method I'll cover, is using tools to dynamically generate pipelines using programming languages, like python, and AI.
 -->
 
 ---
@@ -1648,7 +1646,11 @@ backgroundSize: contain
 ---
 
 <!--
-Why would you want this?
+Now you might have one or two questions here:
+
+One, why would I want to replace my yaml with a language like python?
+
+Two, how does this help if AI generates all my yaml anyways?
 -->
 
 ---
@@ -1678,7 +1680,7 @@ blockquote {
 </style>
 
 <!--
-Well if we quote the library, we can utilise all the features of python such as:
+Well in the first case, if we quote the library, we can utilise all the features of python such as:
 * [click] code re-use
 * [click] variables, control flows, and the like
 * [click] programming paradigms
@@ -1698,7 +1700,7 @@ backgroundSize: contain
 ---
 
 <!--
-So how do generated pipelines work?
+Okay so, if I'm using Python to generate my yaml, how do generated pipelines work?
 -->
 
 ---
