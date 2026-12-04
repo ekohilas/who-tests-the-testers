@@ -1786,6 +1786,26 @@ to create a child pipeline that runs all of the previous jobs that we wanted to 
 -->
 
 ---
+layout: image
+image: /images/gitlab_ci_gcip_pipeline_success.svg
+backgroundSize: contain
+---
+
+<!--
+And sure enough, we can have this pipeline execute in the repo,
+-->
+
+---
+layout: image
+image: /images/gitlab_ci_gcip_pipeline_success_expanded.svg
+backgroundSize: contain
+---
+
+<!--
+with all of our expected downstream jobs.
+-->
+
+---
 section: 15
 layout: image
 image: /images/python_not_yaml.svg
@@ -1799,141 +1819,7 @@ So what would it look like to replace our yaml with python?
 ---
 
 ````md magic-move
-```python {1}
-# .gitlab-ci.py
-```
-```python {2}
-# .gitlab-ci.py
-import gcip
-```
-```python {4}
-# .gitlab-ci.py
-import gcip
-
-pipeline = gcip.Pipeline()
-```
-```python {5}
-# .gitlab-ci.py
-import gcip
-
-pipeline = gcip.Pipeline()
-pipeline.initialize_image("python:latest")
-```
-```python {7-8}
-# .gitlab-ci.py
-import gcip
-
-pipeline = gcip.Pipeline()
-pipeline.initialize_image("python:latest")
-
-test_job = gcip.Job(
-)
-
-```
-```python {8}
-# .gitlab-ci.py
-import gcip
-
-pipeline = gcip.Pipeline()
-pipeline.initialize_image("python:latest")
-
-test_job = gcip.Job(
-    name="test-job",
-)
-
-```
-```python {9}
-# .gitlab-ci.py
-import gcip
-
-pipeline = gcip.Pipeline()
-pipeline.initialize_image("python:latest")
-
-test_job = gcip.Job(
-    name="test-job",
-    script="python test.py",
-)
-
-```
-```python {10}
-# .gitlab-ci.py
-import gcip
-
-pipeline = gcip.Pipeline()
-pipeline.initialize_image("python:latest")
-
-test_job = gcip.Job(
-    name="test-job",
-    script="python test.py",
-    rules=[gcip.Rule(changes=["**/*.py"])],
-)
-```
-```python {13-23}
-# .gitlab-ci.py
-import gcip
-
-pipeline = gcip.Pipeline()
-pipeline.initialize_image("python:latest")
-
-test_job = gcip.Job(
-    name="test-job",
-    script="python test.py",
-    rules=[gcip.Rule(changes=["**/*.py"])],
-)
-
-database_setup_job = gcip.Job(
-    name="database-setup-job",
-    script="python setup_test_database.py",
-    rules=[gcip.Rule(changes=["**/*.pu"])],
-)
-
-database_test_job = gcip.Job(
-    name="database-test-job",
-    script="python database_tests.py",
-    rules=[gcip.Rule(changes=["**/*.py"])],
-)
-
-
-
-
-
-
-
-```
-```python {22}
-# .gitlab-ci.py
-import gcip
-
-pipeline = gcip.Pipeline()
-pipeline.initialize_image("python:latest")
-
-test_job = gcip.Job(
-    name="test-job",
-    script="python test.py",
-    rules=[gcip.Rule(changes=["**/*.py"])],
-)
-
-database_setup_job = gcip.Job(
-    name="database-setup-job",
-    script="python setup_test_database.py",
-    rules=[gcip.Rule(changes=["**/*.pu"])],
-)
-
-database_test_job = gcip.Job(
-    name="database-test-job",
-    script="python database_tests.py",
-    needs=[database_setup_job],
-    rules=[gcip.Rule(changes=["**/*.py"])],
-)
-
-
-
-
-
-
-
-```
-```python {26-30}
+```python {0}
 # .gitlab-ci.py
 import gcip
 
@@ -1965,8 +1851,179 @@ pipeline.add_children(
     database_test_job,
 )
 
+pipeline.write_yaml()
 ```
-```python {32}
+```python {7,13,19}
+# .gitlab-ci.py
+import gcip
+
+pipeline = gcip.Pipeline()
+pipeline.initialize_image("python:latest")
+
+test_job = gcip.Job(
+    name="test-job",
+    script="python test.py",
+    rules=[gcip.Rule(changes=["**/*.py"])],
+)
+
+database_setup_job = gcip.Job(
+    name="database-setup-job",
+    script="python setup_test_database.py",
+    rules=[gcip.Rule(changes=["**/*.pu"])],
+)
+
+database_test_job = gcip.Job(
+    name="database-test-job",
+    script="python database_tests.py",
+    needs=[database_setup_job],
+    rules=[gcip.Rule(changes=["**/*.py"])],
+)
+
+pipeline.add_children(
+    test_job,
+    database_setup_job,
+    database_test_job,
+)
+
+pipeline.write_yaml()
+```
+```python {8,14,20}
+# .gitlab-ci.py
+import gcip
+
+pipeline = gcip.Pipeline()
+pipeline.initialize_image("python:latest")
+
+test_job = gcip.Job(
+    name="test-job",
+    script="python test.py",
+    rules=[gcip.Rule(changes=["**/*.py"])],
+)
+
+database_setup_job = gcip.Job(
+    name="database-setup-job",
+    script="python setup_test_database.py",
+    rules=[gcip.Rule(changes=["**/*.pu"])],
+)
+
+database_test_job = gcip.Job(
+    name="database-test-job",
+    script="python database_tests.py",
+    needs=[database_setup_job],
+    rules=[gcip.Rule(changes=["**/*.py"])],
+)
+
+pipeline.add_children(
+    test_job,
+    database_setup_job,
+    database_test_job,
+)
+
+pipeline.write_yaml()
+```
+```python {9,15,21}
+# .gitlab-ci.py
+import gcip
+
+pipeline = gcip.Pipeline()
+pipeline.initialize_image("python:latest")
+
+test_job = gcip.Job(
+    name="test-job",
+    script="python test.py",
+    rules=[gcip.Rule(changes=["**/*.py"])],
+)
+
+database_setup_job = gcip.Job(
+    name="database-setup-job",
+    script="python setup_test_database.py",
+    rules=[gcip.Rule(changes=["**/*.pu"])],
+)
+
+database_test_job = gcip.Job(
+    name="database-test-job",
+    script="python database_tests.py",
+    needs=[database_setup_job],
+    rules=[gcip.Rule(changes=["**/*.py"])],
+)
+
+pipeline.add_children(
+    test_job,
+    database_setup_job,
+    database_test_job,
+)
+
+pipeline.write_yaml()
+```
+```python {22}
+# .gitlab-ci.py
+import gcip
+
+pipeline = gcip.Pipeline()
+pipeline.initialize_image("python:latest")
+
+test_job = gcip.Job(
+    name="test-job",
+    script="python test.py",
+    rules=[gcip.Rule(changes=["**/*.py"])],
+)
+
+database_setup_job = gcip.Job(
+    name="database-setup-job",
+    script="python setup_test_database.py",
+    rules=[gcip.Rule(changes=["**/*.pu"])],
+)
+
+database_test_job = gcip.Job(
+    name="database-test-job",
+    script="python database_tests.py",
+    needs=[database_setup_job],
+    rules=[gcip.Rule(changes=["**/*.py"])],
+)
+
+pipeline.add_children(
+    test_job,
+    database_setup_job,
+    database_test_job,
+)
+
+pipeline.write_yaml()
+```
+```python {10,16,23}
+# .gitlab-ci.py
+import gcip
+
+pipeline = gcip.Pipeline()
+pipeline.initialize_image("python:latest")
+
+test_job = gcip.Job(
+    name="test-job",
+    script="python test.py",
+    rules=[gcip.Rule(changes=["**/*.py"])],
+)
+
+database_setup_job = gcip.Job(
+    name="database-setup-job",
+    script="python setup_test_database.py",
+    rules=[gcip.Rule(changes=["**/*.pu"])],
+)
+
+database_test_job = gcip.Job(
+    name="database-test-job",
+    script="python database_tests.py",
+    needs=[database_setup_job],
+    rules=[gcip.Rule(changes=["**/*.py"])],
+)
+
+pipeline.add_children(
+    test_job,
+    database_setup_job,
+    database_test_job,
+)
+
+pipeline.write_yaml()
+```
+```python {16}
 # .gitlab-ci.py
 import gcip
 
@@ -2003,37 +2060,23 @@ pipeline.write_yaml()
 ````
 
 <!--
-Well first we create a `.gitlab-ci.py` file, [click] then import the library, [click] create a pipeline, [click] specify the default image, [click] then, we create a job, [click] give it a name, [click] add a script, [click] and it's rules, [click] doing the same for the other jobs [click] add in our needs [click] before finally adding all jobs as children of the pipeline [click] And then writing that pipeline out to yaml
--->
+[click]
+Well we define our jobs with objects, which like in yaml,
 
----
-layout: image
-image: /images/gitlab_ci_gcip_pipeline_success.svg
-backgroundSize: contain
----
+[click]
+have names,
 
-<!--
-And sure enough, we can have this pipeline execute in the repo,
--->
+[click]
+scripts,
 
----
-layout: image
-image: /images/gitlab_ci_gcip_pipeline_success_expanded.svg
-backgroundSize: contain
----
+[click]
+needs,
 
-<!--
-with all of our expected downstream jobs.
--->
+[click]
+and rules
 
----
-layout: image
-image: /images/plumber_thinking.svg
-backgroundSize: contain
----
-
-<!--
-However, has this caused our initial problem to go away?
+[click]
+and you'll notice that the `.pu` problem is still there
 -->
 
 ---
@@ -2043,25 +2086,15 @@ backgroundSize: contain
 ---
 
 <!--
-Well, it doesn't give us any protections from the pipeline failing to run, because again, there were no reasons for it to run correctly, since there were no `.pu` changes.
+So the generated pipeline will still fail to run.
+
+Which makes sense, because all we've done is refactored the yaml.
+
+But similar to refactoring, this different construct can help!
 
 > 28:25 (01:15) {15}
 -->
 
----
-section: 16
-layout: image
-image: /images/disappointed.svg
-backgroundSize: contain
----
-
-<!--
-So unfortunately, it seems like generated pipelines won't directly solve our problem.
-
-That being said, they can help!
--->
-
----
 ---
 
 ````md magic-move
@@ -2111,7 +2144,7 @@ def test_pipeline_jobs_for_rules(expected_jobs_for_rules):
 ````
 
 <!--
-As the authors mentioned earlier, this programmatic approach does let you,
+As the authors mentioned earlier, because this programmatic approach makes your pipelines into objects, it does let you,
 
 [click]
 
@@ -2133,7 +2166,7 @@ However, there is one other thing to consider...
 ---
 
 ````md magic-move
-```python {*}
+```python {6-}
 # .gitlab-ci.py
 import gcip
 
