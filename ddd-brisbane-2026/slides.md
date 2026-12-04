@@ -3023,8 +3023,18 @@ Thanks to all the sponsors of DDD for bringing us all together,
 my friends and family for supporting me,
 the open source contributors,
 and finally to you, for listening!
+-->
 
-> - TODO: Add feedback slide, referencing how previous versions have done so
+---
+layout: image
+image: /images/feedback.png
+backgroundSize: contain
+---
+
+<!--
+As always, I'm open to feedback, as I'm continuously striving to be better.
+
+So please leave some at dddbrisbane.com/feedback, and you'll also enter the prize draw!
 -->
 
 ---
