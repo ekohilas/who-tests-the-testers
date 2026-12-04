@@ -369,6 +369,13 @@ image: python:latest
 test-job:
     script: "python test.py"
 ```
+```yaml
+# .gitlab-ci.yml
+image: python:latest
+
+test-job:
+    script: "python test.py"
+```
 ```yaml {6}
 # .gitlab-ci.yml
 image: python:latest
@@ -566,7 +573,7 @@ We'll make a simple one now, that one can use on their repo to ensure tests pass
 
 This is because it's utilising a lot of what gitlab is offering by default, and we can get away with not having to install any packages as none are being used.
 
-So if you are looking for reference pipelines, I'll have some links in the resources at the end.
+[click] So if you are looking for reference pipelines, I'll have some links in the resources at the end.
 
 That being said, given how simple this example pipeline is, it probably doesn't mimic the issues that a real pipeline that I've worked on might, so let's extend it to do so.
 
