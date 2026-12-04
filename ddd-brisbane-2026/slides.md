@@ -1689,6 +1689,8 @@ Well in the first case, if we quote the library, we can utilise all the features
 * [click] packaging
 * [click] and anything else you can imagine!
 
+And in the second case where your yaml is being written with AI, think of using Python instead as upgrading your engineer from writing assembly.
+
 > 26:10 (01:10) {13}
 -->
 
@@ -2281,9 +2283,8 @@ they do let us easily create a changeset using a list,
 [click]
 
 that we can apply everywhere, and thus help alleviate any rule mismatches, as all the rules will now be the same.
-This may have those of you knowledgeable in yaml thinking...
 
-> TODO: If AI is generating this python that generates yaml, does that help AI or get in the way?
+This may have those of you knowledgeable in yaml thinking...
 -->
 
 ---
@@ -2459,7 +2460,7 @@ backgroundSize: contain
 <!--
 Importantly, it's a choice that's up to you, your team, and, the situation.
 
-> TODO: Note that if you're of the opinion that we don't need to look at code anymore, then AI code generation effectively does the same thing.
+And if your CI is AI generated, it's worth considering what adding another layer of abstraction gives your agent.
 
 > 30:45 (00:50) {17}
 -->
@@ -2971,11 +2972,12 @@ So to close out, if we look back the techniques and ask, what is the best approa
 
 Well, it really depends, on what your CI looks like.
 
-If your ci config file has become thousands of lines long, then generating it dynamically, or writing tests may help relieve that burden.
+If your CI has become thousands of hand-written lines, then a layer of abstraction to simplify may relieve that burden.
 
-But at the end of the day, all these methods, are only tools to assist us in our problems,
+Or if your CI has become thousands of AI generated lines that you don't care about, then testing for the CI itself, that agents can run to verify may bring you relief too.
 
-> TODO: Assist us and AI
+But at the end of the day, all these methods, are only tools to assist us, or our agents in our problems,
+
 -->
 
 ---
