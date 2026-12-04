@@ -3042,16 +3042,14 @@ class: h-full flex flex-col items-center
 ---
 
 # `@cookieevan`
-# `citest.nohumanerrors.com`
-<img src="/images/qr_code.svg" alt="qr code" class="flex-1 min-h-0 object-contain">
+# `cookieevan.com`
+<img src="/images/qr_code_cookieevan.svg" alt="qr code" class="flex-1 min-h-0 object-contain">
 
 # Thanks!
 
 <!--
 I'll leave this up now so you can actually take pictures.
 Thanks!
-
-> - TODO: Update the QR code to url cookieevan.com
 
 > 35:20 (01:00) {20}
 -->
