@@ -556,21 +556,13 @@ database-test-job:
 <!--
 We'll make a simple one now, that one can use on their repo to ensure tests pass before merging
 
-[click]
+[click] Here we define that we want jobs to run with a docker image that contains the latest version of your programming language of choice, which for this talk, will be python.
 
-Here we define that we want jobs to run with a docker image that contains the latest version of your programming language of choice, which for this talk, will be python.
+[click] Then we define a job, with the name test-job
 
-[click]
+[click] And below we define "script" as the command to run for that job, which for us will be a python file called `test.py`
 
-Then we define a job, with the name test-job
-
-[click]
-
-And below we define "script" as the command to run for that job, which for us will be a python file called `test.py`
-
-[click]
-
-Of course this is probably the simplest pipeline we could create, and thus shouldn't be used as a reference.
+[click] Of course this is probably the simplest pipeline we could create, and thus shouldn't be used as a reference.
 
 This is because it's utilising a lot of what gitlab is offering by default, and we can get away with not having to install any packages as none are being used.
 
@@ -578,56 +570,36 @@ So if you are looking for reference pipelines, I'll have some links in the resou
 
 That being said, given how simple this example pipeline is, it probably doesn't mimic the issues that a real pipeline that I've worked on might, so let's extend it to do so.
 
-[click]
+[click] To do this, we'll add some rules, which decide on what conditions the job runs
 
-To do this, we'll add some rules, which decide on what conditions the job runs
+[click] We'll then specify that we want the job to run whenever there's changes that have been made.
 
-[click]
+[click] Such as changes to any python files.
 
-We'll then specify that we want the job to run whenever there's changes that have been made.
-
-[click]
-
-Such as changes to any python files.
-
-[click]
-
-This is so that we can speed up our pipelines by not unnecessarily running a costly job, on unrelated changes, to other files within our repo, such as documentation.
+[click] This is so that we can speed up our pipelines by not unnecessarily running a costly job, on unrelated changes, to other files within our repo, such as documentation.
 Another thing we might need to extend on, is having to run different types of testing jobs.
 
-[click]
+[click] For example, a `database-test-job`
 
-For example, a `database-test-job`
+[click] which we could setup in a similar way, except... it might depend on some test databases to have been created.
 
-[click]
+[click] So for that, we'll require a new setup job to be run,
 
-which we could setup in a similar way, except... it might depend on some test databases to have been created.
+[click] which needs to be run under the same set of changes,
 
-[click]
+[click] and additionally, we need some way of specifying that the `database-test-job` can only run once the `database-setup-job` is finished.
 
-So for that, we'll require a new setup job to be run,
-
-[click]
-
-which needs to be run under the same set of changes,
-
-[click]
-
-and additionally, we need some way of specifying that the `database-test-job` can only run once the `database-setup-job` is finished.
-
-[click]
-
-To do that, we can use the `needs` keyword, which specifies that the `database-test-job` "needs" the `database-setup-job` to finish successfully before the tests can be started and completed correctly.
+[click] To do that, we can use the `needs` keyword, which specifies that the `database-test-job` "needs" the `database-setup-job` to finish successfully before the tests can be started and completed correctly.
 
 With the idea being that we want as much running in parallel as possible, such that our previous tests don't have to wait for setting up databases if they don't depend on them.
 
-[click]
-
-And so now, what we've landed on is great.
+[click] And so now, what we've landed on is great.
 
 It's similar enough as an example to what I was working with,
 
 And, it works when it's merged in!
+
+> - TODO: Split the big paragraphs that don't fit into another click where the code is the same so that they're viewable in the notes window
 
 > 08:35 (03:50) {5}
 -->
@@ -875,11 +847,15 @@ throughout that time,
 I was able to compose five techniques that helped me,  
 which we'll dive into now:
 
-1. The first, is validating our ci configuration using linting tools
-2. The second, is running an end to end ci pipeline before committing changes
-3. We'll then look at how we can run those pipeline jobs locally
-4. How we can run static analysis testing on the ci configuration
-5. And finally, we'll look at dynamically generating pipelines using tools
+[click] 1. The first, is validating our ci configuration using linting tools
+
+[click] 2. The second, is running an end to end ci pipeline before committing changes
+
+[click] 3. We'll then look at how we can run those pipeline jobs locally
+
+[click] 4. How we can run static analysis testing on the ci configuration
+
+[click] 5. And finally, we'll look at dynamically generating pipelines using tools
 
 Now I won't claim that any single technique is the best. My goal is to cover the pros and cons to help you decide which one (or which combination) works best in your situation.
 
@@ -1640,6 +1616,8 @@ section: 13
 
 <!--
 The last method I'll cover, is using tools to dynamically generate pipelines using programming languages, like python.
+
+> TODO: Is generation still relevant?
 -->
 
 ---
@@ -1671,6 +1649,7 @@ layout: image
 image: /images/quote_box.svg
 backgroundSize: contain
 ---
+
 > Creating your pipelines in Python code allows you all the features of that language, like:
 >
 > <v-clicks>
@@ -1693,13 +1672,13 @@ blockquote {
 
 <!--
 Well if we quote the library, we can utilise all the features of python such as:
-* code re-use
-* variables, control flows, and the like
-* programming paradigms
-* libraries
-* testing
-* packaging
-* and anything else you can imagine!
+* [click] code re-use
+* [click] variables, control flows, and the like
+* [click] programming paradigms
+* [click] libraries
+* [click] testing
+* [click] packaging
+* [click] and anything else you can imagine!
 
 > 26:10 (01:10) {13}
 -->
@@ -1808,7 +1787,6 @@ backgroundSize: contain
 So what would it look like to replace our yaml with python?
 -->
 
----
 ---
 
 ````md magic-move
@@ -2016,51 +1994,7 @@ pipeline.write_yaml()
 ````
 
 <!--
-Well first we create a `.gitlab-ci.py` file,
-
-[click]
-
-then import the library,
-
-[click]
-
-create a pipeline,
-
-[click]
-
-specify the default image,
-
-[click]
-
-then, we create a job,
-
-[click]
-
-give it a name,
-
-[click]
-
-add a script,
-
-[click]
-
-and it's rules,
-
-[click]
-
-doing the same for the other jobs
-
-[click]
-
-add in our needs
-
-[click]
-
-before finally adding all jobs as children of the pipeline
-
-[click]
-
-And then writing that pipeline out to yaml
+Well first we create a `.gitlab-ci.py` file, [click] then import the library, [click] create a pipeline, [click] specify the default image, [click] then, we create a job, [click] give it a name, [click] add a script, [click] and it's rules, [click] doing the same for the other jobs [click] add in our needs [click] before finally adding all jobs as children of the pipeline [click] And then writing that pipeline out to yaml
 -->
 
 ---
@@ -2188,7 +2122,6 @@ However, there is one other thing to consider...
 -->
 
 ---
----
 
 ````md magic-move
 ```python {*}
@@ -2307,6 +2240,8 @@ they do let us easily create a changeset using a list,
 
 that we can apply everywhere, and thus help alleviate any rule mismatches, as all the rules will now be the same.
 This may have those of you knowledgeable in yaml thinking...
+
+> TODO: If AI is generating this python that generates yaml, does that help AI or get in the way?
 -->
 
 ---
@@ -2481,6 +2416,8 @@ backgroundSize: contain
 
 <!--
 Importantly, it's a choice that's up to you, your team, and, the situation.
+
+> TODO: Note that if you're of the opinion that we don't need to look at code anymore, then AI code generation effectively does the same thing.
 
 > 30:45 (00:50) {17}
 -->
@@ -2995,6 +2932,8 @@ Well, it really depends, on what your CI looks like.
 If your ci config file has become thousands of lines long, then generating it dynamically, or writing tests may help relieve that burden.
 
 But at the end of the day, all these methods, are only tools to assist us in our problems,
+
+> TODO: Assist us and AI
 -->
 
 ---
@@ -3056,7 +2995,7 @@ If you're after the resources from this talk, you can find them in these links.
 
 And if any of this was of interest to you, reach out!
 
-I'm looking for my next engagement and would love to work with you on solving complex problems. 
+I'm always looking for engagements and would love to work with you on solving complex problems. 
 
 If you enjoyed this talk, please take a picture to share it online.
 
@@ -3081,6 +3020,9 @@ backgroundSize: contain
 
 <!--
 Thank you to my friends, and family for supporting me, the open source contributors, and finally to you, for listening!
+
+> - TODO: Update this slide to instead have the sponsors slide, using the wording from the Melbourne version
+> - TODO: Add feedback slide, referencing how previous versions have done so
 -->
 
 ---
@@ -3096,6 +3038,9 @@ class: h-full flex flex-col items-center
 <!--
 I'll leave this up now so you can actually take pictures.
 Thanks!
+
+> - TODO: Update the username to cookieevan
+> - TODO: Update the QR code to url cookieevan.com
 
 > 35:20 (01:00) {20}
 -->
