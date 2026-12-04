@@ -3041,7 +3041,7 @@ So please leave some at dddbrisbane.com/feedback, and you'll also enter the priz
 class: h-full flex flex-col items-center
 ---
 
-# `@ekohilas`
+# `@cookieevan`
 # `citest.nohumanerrors.com`
 <img src="/images/qr_code.svg" alt="qr code" class="flex-1 min-h-0 object-contain">
 
@@ -3051,7 +3051,6 @@ class: h-full flex flex-col items-center
 I'll leave this up now so you can actually take pictures.
 Thanks!
 
-> - TODO: Update the username to cookieevan
 > - TODO: Update the QR code to url cookieevan.com
 
 > 35:20 (01:00) {20}
