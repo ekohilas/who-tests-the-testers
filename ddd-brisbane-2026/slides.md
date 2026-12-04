@@ -2988,25 +2988,22 @@ Question everything that is there, and utilise the least you can, to get the job
 -->
 
 ---
-class: h-full flex flex-col items-center
+layout: image
+image: /images/intro.svg
+backgroundSize: contain
 ---
-
-# `@ekohilas`
-# `citest.nohumanerrors.com`
-<img src="/images/qr_code.svg" alt="qr code" class="flex-1 min-h-0 object-contain">
-
-# <br>
 
 <!--
 If you're after the resources from this talk, you can find them in these links.
 
-And if any of this was of interest to you, reach out!
+And if any of this was of interest to you, reach out and get in touch!
 
 I'm always looking for engagements and would love to work with you on solving complex problems. 
 
-If you enjoyed this talk, please take a picture to share it online.
+If you enjoyed this talk, feel free to take a picture of this colourful slide to share it online.
 
-You can also subscribe to my mailing list on nohumanerrors.com, or find me online at ekohilas if you want to get in touch or give feedback.
+And once you've done that, keep out your camera cause they'll be some more QR codes!
+
 -->
 
 ---
@@ -3016,7 +3013,7 @@ backgroundSize: contain
 ---
 
 <!--
-And, if you're still wondering who tests the testers, I'll be around for questions!
+If you're still wondering who tests the testers, I'll be around for questions!
 -->
 
 ---
@@ -3039,23 +3036,29 @@ backgroundSize: contain
 ---
 
 <!--
-As always, I'm open to feedback, as I'm continuously striving to be better.
+No honestly there's no point in doing this without you, so your opinion matters!
 
-So please leave some at dddbrisbane.com/feedback, and you'll also enter the prize draw!
+And one of the things that I love about DDD Brisbane (as a conference organiser myself) is that they ask for feedback!
+
+Which is great because it means both the conference and speakers can improve, so we can keep these talks engaging :)
+
+Now, **personally**, I don't believe in buying feedback, so... if you happen to win this fancy shmancy 3d printer, make sure to send it my way.
+
+Okay did I talk long enough for everyone to scan it?
+
+Great!
+
 -->
 
 ---
-class: h-full flex flex-col items-center
+layout: image
+image: /images/outro.svg
+backgroundSize: contain
 ---
 
-# `@cookieevan`
-# `cookieevan.com`
-<img src="/images/qr_code_cookieevan.svg" alt="qr code" class="flex-1 min-h-0 object-contain">
-
-# Thanks!
-
 <!--
-I'll leave this up now so you can actually take pictures.
+
+I'll leave this up with the QR code now so you can actually get the resources.
 Thanks!
 
 > 35:20 (01:00) {20}
