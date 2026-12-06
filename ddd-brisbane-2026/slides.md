@@ -35,7 +35,7 @@ backgroundSize: contain
 ---
 
 <!--
-So, [as you may have heard,] I'm Evan, and I've dedicated a fair bit of my time on platform software engineering, that reduces human errors through things like working on pipelines to run tests for a codebase.
+So, [as you may have heard,] I'm CookieEvan, and I've dedicated a fair bit of my time on platform software engineering, that reduces human errors through things like working on pipelines to run tests for a codebase.
 
 > 00:30 (00:30) {1}
 -->
